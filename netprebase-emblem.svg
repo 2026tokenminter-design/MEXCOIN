@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    <!-- Circular text path for the binary ring -->
+    <path id="binaryRingPath" d="M 500, 155 A 345,345 0 1,1 499.9,155" />
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="1000" fill="#cfcfcf" />
+
+  <!-- Serrated outer coin edge -->
+  <polygon id="serratedEdge" fill="#3a3a3a" />
+
+  <!-- Inner dark disc -->
+  <circle cx="500" cy="500" r="395" fill="#3a3a3a" />
+
+  <!-- Binary text around the perimeter -->
+  <text fill="#ffffff" font-family="monospace, sans-serif" font-size="33" font-weight="600" letter-spacing="1.5">
+    <textPath href="#binaryRingPath" startOffset="2%">
+      01101100 01101111 01100001 01100100 01100101 01110010 01110011 00101110 01101110 01100101 01110100 01110000 01110010 01100101 01100010 01100001 01110011 01100101
+    </textPath>
+  </text>
+
+  <!-- Central faceted diamond mark -->
+  <g transform="translate(500, 500)" fill="none" stroke="#ffffff" stroke-width="14" stroke-linejoin="round">
+    <!-- Outer diamond -->
+    <polygon points="0,-245 215,0 0,245 -215,0" fill="#ffffff" stroke="none" />
+
+    <!-- Cutout facet lines in dark charcoal -->
+    <g stroke="#3a3a3a" stroke-width="12" fill="none">
+      <!-- Center horizontal & vertical axes -->
+      <line x1="-215" y1="0" x2="215" y2="0" />
+      <line x1="0" y1="-245" x2="0" y2="245" />
+
+      <!-- Inner faceted planes -->
+      <polygon points="0,-95 95,0 0,95 -95,0" />
+      <line x1="0" y1="-245" x2="-95" y2="0" />
+      <line x1="0" y1="-245" x2="95" y2="0" />
+      <line x1="0" y1="245" x2="-95" y2="0" />
+      <line x1="0" y1="245" x2="95" y2="0" />
+      <line x1="-215" y1="0" x2="-95" y2="0" />
+      <line x1="215" y1="0" x2="95" y2="0" />
+    </g>
+  </g>
+
+  <script><![CDATA[
+    (function () {
+      const poly = document.getElementById("serratedEdge");
+      const cx = 500, cy = 500;
+      const teeth = 120;
+      const rOuter = 458;
+      const rInner = 442;
+      const pts = [];
+      for (let i = 0; i < teeth * 2; i++) {
+        const r = i % 2 === 0 ? rOuter : rInner;
+        const angle = (i * Math.PI) / teeth;
+        const x = (cx + r * Math.cos(angle)).toFixed(2);
+        const y = (cy + r * Math.sin(angle)).toFixed(2);
+        pts.push(`${x},${y}`);
+      }
+      poly.setAttribute("points", pts.join(" "));
+    })();
+  ]]></script>
+</svg>
