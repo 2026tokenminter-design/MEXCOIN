@@ -1,0 +1,38 @@
+{
+  "name": "MEXCOIN",
+  "symbol": "MEXC",
+  "description": "Solana SPL token (6 decimals) featuring a geometric diamond emblem framed by a serrated coin border and binary inscription ('loaders.netprebase').",
+  "image": "https://raw.githubusercontent.com/2026tokenminter-design/MEXCOIN/main/netprebase-emblem.svg",
+  "external_url": "https://github.com/2026tokenminter-design/MEXCOIN",
+  "attributes": [
+    {
+      "trait_type": "Network",
+      "value": "Solana"
+    },
+    {
+      "trait_type": "Decimals",
+      "value": "6"
+    },
+    {
+      "trait_type": "Border Style",
+      "value": "Serrated Gear"
+    },
+    {
+      "trait_type": "Encoded String",
+      "value": "loaders.netprebase"
+    },
+    {
+      "trait_type": "Core Geometry",
+      "value": "Faceted Diamond"
+    }
+  ],
+  "properties": {
+    "files": [
+      {
+        "uri": "https://raw.githubusercontent.com/2026tokenminter-design/MEXCOIN/main/netprebase-emblem.svg",
+        "type": "image/svg+xml"
+      }
+    ],
+    "category": "image"
+  }
+}
